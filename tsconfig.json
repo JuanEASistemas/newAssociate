@@ -1,5 +1,65 @@
 {
   "extends": "@react-native/typescript-config",
-  "include": ["**/*.ts", "**/*.tsx"],
-  "exclude": ["**/node_modules", "**/Pods"]
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    "nativewind-env.d.ts"
+  ],
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ],
+      "@routes/*": [
+        "src/routes/*"
+      ],
+      "@screens/*": [
+        "src/screens/*"
+      ],
+      "@assets/*": [
+        "src/shared/assets/*"
+      ],
+      "@components/*": [
+        "src/shared/components/*"
+      ],
+      "@config/*": [
+        "src/shared/config/*"
+      ],
+      "@constants/*": [
+        "src/shared/constants/*"
+      ],
+      "@contexts/*": [
+        "src/shared/contexts/*"
+      ],
+      "@forms/*": [
+        "src/shared/forms/*"
+      ],
+      "@hooks/*": [
+        "src/shared/hooks/*"
+      ],
+      "@layouts/*": [
+        "src/shared/layouts/*"
+      ],
+      "@services/*": [
+        "src/shared/services/*"
+      ],
+      "@stores/*": [
+        "src/shared/stores/*"
+      ],
+      "@themes/*": [
+        "src/shared/themes/*"
+      ],
+      "@types/*": [
+        "src/shared/types/*"
+      ],
+      "@utils/*": [
+        "src/shared/utils/*"
+      ]
+    }
+  },
+  "exclude": [
+    "**/node_modules",
+    "**/Pods"
+  ]
 }

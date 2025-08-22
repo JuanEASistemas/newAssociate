@@ -1,45 +1,29 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+import { MainRoute } from '@/routes';
+import { ConnectComponent } from '@/shared/components';
+import { StatusBarComponent } from '@/shared/constants';
+import { AuthProvider, ConnectProvider, ThemeProvider } from '@/shared/contexts';
+
+import './global.css';
+
+const queryClient = new QueryClient();
 
 function App() {
-  const isDarkMode = useColorScheme() === 'dark';
-
   return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
+    <ThemeProvider>
+      <QueryClientProvider client={queryClient}>
+        <StatusBarComponent />
+        <ConnectProvider>
+          <ConnectComponent>
+            <AuthProvider>
+              <MainRoute />
+            </AuthProvider>
+          </ConnectComponent>
+        </ConnectProvider>
+      </QueryClientProvider>
+    </ThemeProvider>
   );
 }
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
 
 export default App;
